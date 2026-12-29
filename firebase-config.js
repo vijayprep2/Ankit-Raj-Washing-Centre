@@ -1,13 +1,25 @@
-// Add your Firebase web-app settings here (Firebase Console > Project settings > Your apps).
-// Do not put an admin password in this file.
-window.APP_CONFIG = {
-  adminEmail: "YOUR_ADMIN_EMAIL",
-  firebase: {
-    apiKey: "PASTE_FIREBASE_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.firebasestorage.app",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  }
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getStorage } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAi_urkXFgX5hheIl0fqQAaZRLRXoWJaAo",
+  authDomain: "ankit-raj-washing-centre.firebaseapp.com",
+  projectId: "ankit-raj-washing-centre",
+  storageBucket: "ankit-raj-washing-centre.firebasestorage.app",
+  messagingSenderId: "937686269006",
+  appId: "1:937686269006:web:9a8cbb8ec9b9b57798d71f",
+  measurementId: "G-1KTNPPFED7"
 };
+
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app);
+
+export const adminEmail = "iamsawant2013@gmail.com";
+
+export { app };
