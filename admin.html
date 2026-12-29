@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06142e"><title>Admin Login | Ankit Raj Washing Centre</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head>
+<body class="admin-body">
+<header class="site-header admin-header"><a class="brand" href="index.html"><img src="assets/ankit-raj-logo.jpg" alt="Logo"><span><b>ANKIT RAJ</b><strong>WASHING CENTRE</strong></span></a><a class="admin-link" href="index.html">← View Website</a></header>
+<main class="admin-wrap">
+<section class="login-card" id="loginCard"><div class="lock-icon">♙</div><p class="eyebrow">AUTHORISED ACCESS ONLY</p><h1>Admin Login</h1><p class="muted">Sign in to manage website content, photos and prices.</p>
+<form id="loginForm"><label>Email address<input id="email" type="email" autocomplete="username" placeholder="Enter admin email" required></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required></label><button class="primary-btn full" type="submit">Login →</button><p class="form-message" id="loginMessage" role="status"></p></form>
+<p class="login-help">Your admin account must first be created in Firebase Authentication.</p></section>
+
+<section class="dashboard hidden" id="dashboard">
+<div class="dash-top"><div><p class="eyebrow">WEBSITE CONTROL PANEL</p><h1>Admin Dashboard</h1><p class="muted">Manage what visitors see on your website.</p></div><button class="outline-btn" id="logoutBtn">Logout</button></div>
+<div class="dash-tabs"><button class="tab active" data-tab="homeTab">Home content</button><button class="tab" data-tab="servicesTab">Services & prices</button><button class="tab" data-tab="galleryTab">Photos & descriptions</button></div>
+<div class="tab-panel" id="homeTab"><h2>Homepage text</h2><label>Hero description<textarea id="heroDescriptionInput" rows="2"></textarea></label><label>About heading<input id="aboutTitleInput"></label><label>About description<textarea id="aboutDescriptionInput" rows="3"></textarea></label><button class="primary-btn" id="saveHome">Save homepage text</button><p class="form-message" id="homeMessage"></p></div>
+<div class="tab-panel hidden" id="servicesTab"><h2>Services & prices</h2><div id="serviceEditor"></div><button class="outline-btn" id="addService">+ Add service</button><button class="primary-btn" id="saveServices">Save services</button><p class="form-message" id="serviceMessage"></p></div>
+<div class="tab-panel hidden" id="galleryTab"><h2>Photos & descriptions</h2><p class="muted">Upload a photo, then edit its title and description. Changes appear on the public gallery after saving.</p><div class="upload-row"><input id="photoFile" type="file" accept="image/*"><button class="outline-btn" id="uploadPhoto">Upload photo</button></div><div id="galleryEditor" class="gallery-editor"></div><button class="primary-btn" id="saveGallery">Save photos & descriptions</button><p class="form-message" id="galleryMessage"></p></div>
+</section>
+</main>
+<script src="firebase-config.js"></script><script type="module" src="admin.js"></script></body></html>
